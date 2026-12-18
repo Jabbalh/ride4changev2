@@ -150,7 +150,7 @@ const rows = computed(() => [...upcoming.value, ...past.value])
 <style scoped>
 .maquette {
   position: relative;
-  padding: calc(var(--nav-height) + 3rem) 1rem 0;
+  padding: 0 1rem;
   --mq-title: 'Barlow Condensed', sans-serif;
 }
 
@@ -173,7 +173,14 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
 .mq-inner { max-width: 1020px; margin: 0 auto; padding: 4rem 0; }
 
 /* HERO */
-.mq-hero { position: relative; overflow: hidden; min-height: 480px; display: flex; align-items: flex-end; }
+.mq-box.mq-hero {
+  /* Pleine largeur : annule le max-width de .mq-box et la marge latérale de .maquette ;
+     l'image remonte sous la barre de menu (fixe et semi-transparente) */
+  max-width: none; margin: 0 -1rem;
+  position: relative; overflow: hidden; min-height: min(80vh, 760px);
+  padding-top: var(--nav-height);
+  display: flex; align-items: flex-end;
+}
 .mq-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mq-hero::after {
   content: ''; position: absolute; inset: 0;
@@ -277,7 +284,7 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
 .mq-contact figcaption { margin-top: 0.6rem; font-size: 0.85rem; color: var(--grey-light); }
 
 @media (max-width: 900px) {
-  .mq-hero { min-height: 380px; }
+  .mq-box.mq-hero { min-height: 480px; }
   .mq-stats, .mq-band { padding: 1.25rem 1.5rem; }
   .mq-stats { grid-template-columns: 1fr; gap: 0.75rem; }
   .mq-about, .mq-contact { grid-template-columns: 1fr; }
