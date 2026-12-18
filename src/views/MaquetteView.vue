@@ -210,9 +210,12 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
 .mq-btn-outline:hover { background: var(--red); border-color: var(--red); }
 
 /* CHIFFRES */
-.mq-stats {
+.mq-box.mq-stats {
+  /* Fond pleine largeur, comme l'image du dessus ; les chiffres restent dans la colonne de 1120 px */
+  max-width: none; margin: 0 -1rem;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
-  background: rgba(20, 20, 24, 0.95); padding: 1.25rem 3rem;
+  background: rgba(20, 20, 24, 0.95);
+  padding: 1.25rem max(3rem, calc((100% - 1120px) / 2 + 3rem));
 }
 .mq-stat { display: flex; align-items: center; gap: 0.75rem; }
 .mq-stat-value { font-size: 2.6rem; }
@@ -285,8 +288,8 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
 
 @media (max-width: 900px) {
   .mq-box.mq-hero { min-height: 480px; }
-  .mq-stats, .mq-band { padding: 1.25rem 1.5rem; }
-  .mq-stats { grid-template-columns: 1fr; gap: 0.75rem; }
+  .mq-box.mq-stats, .mq-band { padding: 1.25rem 1.5rem; }
+  .mq-box.mq-stats { grid-template-columns: 1fr; gap: 0.75rem; }
   .mq-about, .mq-contact { grid-template-columns: 1fr; }
   .mq-about-img2 { margin-top: 0; }
   .mq-cards { grid-template-columns: 1fr; }
