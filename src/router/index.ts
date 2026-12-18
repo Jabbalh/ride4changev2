@@ -11,6 +11,7 @@ const InitiationView = () => import('@/views/InitiationView.vue')
 const BoutiqueView = () => import('@/views/BoutiqueView.vue')
 const EventDetailView = () => import('@/views/EventDetailView.vue')
 const LegalView = () => import('@/views/LegalView.vue')
+const MaquetteView = () => import('@/views/MaquetteView.vue')
 import { useAuth } from '@/composables/useAuth'
 import { setPageJsonLd, setPageMeta } from '@/lib/seo'
 
@@ -68,6 +69,13 @@ const router = createRouter({
     { path: '/contact', component: Contact, meta: {
       title: 'Contact',
       description: "Une question, envie de nous rejoindre ou de devenir partenaire ? Contactez l'association Ride 4 Change.",
+    } },
+
+    // Maquette de mise en page, à valider : exclue des moteurs de recherche et du sitemap
+    { path: '/maquette', component: MaquetteView, meta: {
+      noindex: true,
+      title: 'Maquette',
+      description: "Proposition de mise en page du site de l'association Ride 4 Change.",
     } },
 
     { path: '/mentions-legales', component: LegalView, meta: {

@@ -94,8 +94,8 @@ nav{
 .nav-cta::after { display: none !important; }
 .burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 10px; margin: -6px; position: relative; z-index: 2; }
 .burger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s ease; }
-/* 7 liens + bouton : bascule en menu burger avant que la barre ne déborde */
-@media (max-width: 1150px) {
+/* 8 liens + bouton (environ 1135 px nécessaires) : bascule en menu burger avant que la barre ne déborde */
+@media (max-width: 1250px) {
   .burger { display: flex; }
   .nav-links {
     position: fixed; top: 0; right: 0; width: 280px; height: 100vh;

@@ -28,7 +28,7 @@ Pour simuler le build Cloudflare en local : `pnpm build`, puis `pnpm preview` (l
 - Le contenu des pages est codé en dur dans des tableaux au début du `<script setup>` de chaque vue (produits, formules…), **sauf les événements et les dates clés de L'Association** (`milestones`, via `useMilestones.ts`), qui viennent de Supabase. La présentation de L'Association reste volontairement en dur : c'est un choix de l'utilisateur, pour un contenu stable et sans appel à la base.
 - Styles : la seule feuille globale chargée est `src/assets/main.css` (variables `--red`, `--dark`, `--dark2`, `--grey`, `--grey-light`…). Toute classe utilitaire partagée (`.text-bold`…) va dans ce fichier. Les vues dupliquent un bloc `.page-header` en CSS scoped ; copier celui d'une vue existante pour une nouvelle page.
 - Polices : Bebas Neue (titres), Barlow Condensed (menus, labels) et Barlow (texte), servies localement via `@fontsource/*` et importées dans `src/main.ts` en sous-ensemble latin seul (`@fontsource/<police>/latin-<poids>.css`, qui couvre le français). Un nouveau `font-weight` doit y être importé sous cette forme. Ne pas réintroduire Google Fonts ni d'autres ressources tierces (seule exception : l'API Supabase) : le choix a été fait pour le RGPD.
-- Le menu passe en burger sous **1150px** : 7 liens + bouton tiennent tout juste. Ajouter un onglet impose de revérifier la largeur de la barre.
+- Le menu passe en burger sous **1250px** : 8 liens + bouton (environ 1135 px). Ajouter un onglet impose de revérifier la largeur de la barre.
 
 ### Backend (`worker/`)
 - `wrangler.toml` déclare `main = "./worker/index.ts"` et `[assets] run_worker_first = ["/api/*", "/sitemap.xml"]`. Seules ces URLs passent par le worker, tout le reste est servi en statique.
