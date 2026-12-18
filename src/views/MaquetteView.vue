@@ -8,7 +8,11 @@
     <section class="mq-box mq-hero" aria-labelledby="mq-title">
       <img :src="baseUrl + 'accuei.webp'" alt="" class="mq-hero-img" width="1920" height="1280" decoding="async" fetchpriority="high">
       <div class="mq-hero-content">
-        <h1 id="mq-title">Ride 4 Change</h1>
+        <h1 id="mq-title">
+          <!-- alt vide : le titre se lit « Ride 4 Change », le logo est décoratif -->
+          <img :src="baseUrl + 'logo.svg'" alt="" class="mq-logo" width="240" height="222">
+          Ride 4 Change
+        </h1>
         <p class="mq-hero-sub">Le handicap ne doit pas être une limite à la passion</p>
         <div class="mq-hero-actions">
           <router-link to="/initiation-roulage" class="mq-btn">inscription initiation <span aria-hidden="true">→</span></router-link>
@@ -176,7 +180,11 @@ h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.75rem; }
   background: linear-gradient(to bottom, transparent 40%, rgba(13, 13, 13, 0.85));
 }
 .mq-hero-content { position: relative; z-index: 1; width: 100%; padding: 2rem; text-align: center; }
-.mq-hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+.mq-hero h1 {
+  display: flex; align-items: center; justify-content: center; gap: 0.3em;
+  font-size: clamp(2.5rem, 6vw, 4.5rem); text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.mq-logo { width: 1.4em; height: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6)); }
 .mq-hero-sub {
   font-family: var(--font-condensed); text-transform: uppercase; letter-spacing: 0.2em;
   margin: 0.25rem 0 1.5rem; color: var(--white);
